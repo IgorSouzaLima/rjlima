@@ -1,0 +1,10 @@
+import {useState} from 'react'
+import {Calculator,Truck,Warehouse,ChevronRight} from 'lucide-react'
+export function Tools(){return <div className="toolstrip">{[[Calculator,'Cubagem','Calcular peso','#cubagem'],[Truck,'Agregados','Cadastrar veículo','#agregados'],[Warehouse,'Estrutura','Ver a base','#estrutura']].map(([Icon,t,d,h])=><a key={h} href={h}><Icon/><span><b>{t}</b>{d}</span><ChevronRight/></a>)}</div>}
+export function CalculatorPage(){
+ const [v,set]=useState([0,0,0,1,0])
+ const [factor,setFactor]=useState(300)
+ const [l,w,h,n,kg]=v,volume=l*w*h*n/1e6,weight=volume*factor
+ const valid=factor>0&&Number.isFinite(weight)&&v.every(x=>Number.isFinite(x)&&x>0)&&Number.isInteger(n)
+ return <><small>FERRAMENTA DE FRETE</small><h1>Calculadora de cubagem</h1><div className="split"><form onSubmit={e=>{e.preventDefault();if(valid){sessionStorage.calc=JSON.stringify({weight:String(kg),volumes:String(n),notes:n+' volumes de '+l+' × '+w+' × '+h+' cm'});location.hash='cotacao'}}}><h2>Volumes iguais</h2>{['Comprimento (cm)','Largura (cm)','Altura (cm)','Quantidade','Peso total (kg)'].map((label,i)=><label key={i}>{label}<input type="number" step={i===3?1:'any'} min={i===3?1:0.01} required value={v[i]||''} onChange={e=>set(v.map((x,j)=>i===j?Number(e.target.value):x))}/></label>)}<label>Fator de cubagem (kg/m³)<input type="number" min="0.01" step="any" required value={factor||""} onChange={e=>setFactor(Number(e.target.value))}/></label><button className="red" disabled={!valid}>Levar para cotação →</button></form><div className="darkBox"><small>CUBAGEM • {factor} KG/M³</small>{valid?<><h2>{Math.max(kg,weight).toLocaleString('pt-BR')} kg</h2>Peso de referência<p>Volume total • {volume.toLocaleString('pt-BR',{maximumFractionDigits:6})} m³</p><p>Peso cubado • {weight.toLocaleString('pt-BR')} kg</p><p>O cálculo usa o maior peso entre real e cubado. Confirme o fator aplicável à sua carga com o comercial.</p></>:<p>Preencha as medidas e a quantidade inteira de volumes.</p>}</div></div></>
+}

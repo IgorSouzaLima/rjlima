@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import HomePage from '../components/home/HomePage';
+import HomePage from '../comercial/components/home/HomePage';
 import { pageMetadata } from '../lib/page-metadata';
 import { HOME_TITLE, HOME_DESCRIPTION } from '../lib/seo.mjs';
 
@@ -10,3 +10,4 @@ export async function generateMetadata({searchParams}:Props):Promise<Metadata>{
  return pageMetadata(HOME_TITLE,HOME_DESCRIPTION,'/',preview);
 }
 export default function Home(){return <HomePage/>;}
+
